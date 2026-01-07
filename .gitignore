@@ -13,3 +13,6 @@ wheels/
 
 db.sqlite3
 db.sqlite3-journal
+
+media/
+

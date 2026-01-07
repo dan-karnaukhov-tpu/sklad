@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %} 
+  {{ product.name }}
+{% endblock %} 
+
+{% block content %}
+  <div class="col d-flex justify-content-center">
+    <div class="card mb-4" style="width: 50rem;">
+      <div class="card-body">
+        <div class="d-flex gap-4">
+          {% if product.image %}
+            <a class="d-block" style="width: 35%;" href="{{ product.image.url }}" target="_blank">
+              <img class="d-block w-100" src="{{ product.image.url }}">
+            </a>
+          {% else %}
+            <img class="d-block" style="width: 35%;" src="{% static 'images/placeholder.jpg' %}">
+          {% endif %}
+
+          <div>
+            <h3 class="mb-3">{{ product.name }}</h1>
+
+            <ul class="list-unstyled">
+              <li>
+                <strong>Артикул:</strong> <code>{{ product.sku }}</code>
+              </li>
+              <li>
+                <strong>Категория:</strong> {{ product.category.name }}
+              </li>
+            </ul>
+
+            <strong>Описание:</strong>
+            <div class="mb-3">
+              {% if product.description %}
+                {{ product.description }}
+              {% else %}
+                <span class="text-secondary">
+                  Описание отсутствует
+                </span>
+              {% endif %}
+            </div>
+
+            <div class="d-flex gap-4">
+              <ul class="list-unstyled">
+                <li>
+                  <strong>Объём:</strong> {{ product.volume }} см<sup>3</sup>
+                </li>
+                <li>
+                  <strong>Вес:</strong> {{ product.weight }} кг
+                </li>
+              </ul>
+
+              <ul class="list-unstyled mb-3">
+                <li>
+                  <strong>Длина:</strong> {{ product.length }} см
+                </li>
+                <li>
+                  <strong>Ширина:</strong> {{ product.width }} см
+                </li>
+                <li>
+                  <strong>Высота:</strong> {{ product.height }} см
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+  </div>
+{% endblock %}

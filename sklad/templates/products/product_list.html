@@ -1,0 +1,117 @@
+{% extends "base.html" %} 
+
+{% block title %} 
+  Товары 
+{% endblock %} 
+
+{% block content %}
+  <div class="row">
+    <div class="col-12">
+      <h1 class="mb-4">Товары</h1>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <form method="get">
+        <div class="row">
+          <div class="col-6">
+            <input
+              type="text"
+              name="search"
+              class="form-control col-md-10"
+              placeholder="Введите название товара или артикул..."
+              value="{{ search_param }}"
+            />
+          </div>
+
+          <div class="col-3">
+            <select class="form-select" name="category">
+              <option
+                value=""
+                {% if not category_param %}selected{% endif %}
+              >
+                Все категории
+              </option>
+
+              {% for category in categories %}
+                 <option
+                    value="{{ category.slug }}"
+                    {% if category_param == category.slug %}selected{% endif %}
+                  >
+                  {{ category.name }}
+                </option>
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="col-3 d-flex gap-2">
+            <button type="submit" class="btn btn-primary w-100">
+              Найти
+            </button>
+
+             <a href="{% url 'products:product_list' %}" class="btn btn-outline-secondary w-100">
+              Сбросить
+            </a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  {% if page_obj %}
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0">Найдено товаров: {{ paginator.count }}</h5>
+      </div>
+
+      <div class="card-body">
+        <table class="table">
+          <thead>
+            <tr>
+              <th class="col-3">Название</th>
+              <th class="col-2">Артикул</th>
+              <th class="col-2">Категория</th>
+              <th class="col-1">Вес (кг)</th>
+              <th class="col-2">Объём (см<sup>3</sup>)</th>
+              <th class="col-1">Доступно</th>
+              <th class="col-1"></th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for product in page_obj %}
+              <tr>
+                <td class="col-3">{{ product.name }}</td>
+                <td class="col-2">
+                  <code>{{ product.sku }}</code>
+                </td>
+                <td class="col-2">{{ product.category.name }}</td>
+                <td class="col-1">{{ product.weight }}</td>
+                <td class="col-2">{{ product.volume }}</td>
+                <td class="col-1">0</td>
+                <td class="col-1">
+                  <a 
+                    class="btn btn-sm btn-outline-primary"
+                    href="{% url 'products:product_detail' product.id %}"
+                  >
+                    Просмотр
+                  </a>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% else %}
+    <div class="card">
+      <div class="card-body text-center">
+        <h3>Товары не найдены</h3>
+        <p class="text-muted">По вашему запросу ничего не найдено. Попробуйте изменить параметры поиска.</p>
+      </div>
+    </div>
+  {% endif %}
+
+  {% include "includes/paginator.html" %}
+{% endblock %}

@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}
+  Категории
+{% endblock %} 
+
+{% block content %}
+  <div class="row">
+    <div class="col-12">
+      <h1 class="mb-4">Категории товаров</h1>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <form method="get">
+        <div class="row">
+          <div class="col-9">
+            <input
+              type="text"
+              name="search"
+              class="form-control col-md-10"
+              placeholder="Введите название категории..."
+              value="{{ search_param }}"
+            />
+          </div>
+
+          <div class="col-3 d-flex gap-2">
+            <button type="submit" class="btn btn-primary w-100">
+              Найти
+            </button>
+
+            <a href="{% url 'products:category_list' %}" class="btn btn-outline-secondary w-100">
+              Сбросить
+            </a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0">Найдено категорий: {{ paginator.count }}</h5>
+        </div>
+
+        <div class="card-body">
+          <table class="table">
+            <thead>
+              <tr>
+                <th class="col-3">Название</th>
+                <th class="col-5">Описание</th>
+                <th class="col-2">Кол-во товаров</th>
+                <th class="col-2"></th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for category in page_obj %}
+                <tr>
+                  <td class="col-3">{{ category.name }}</td>
+                  <td class="col-5">{{ category.description }}</td>
+                  <td class="col-2">{{ category.product_count }}</td>
+                  <td class="col-2">
+                    <a 
+                      class="btn btn-sm btn-outline-primary w-100"
+                      href="{% url 'products:product_list' %}?category={{ category.slug }}" 
+                    >
+                      Просмотр товаров
+                    </a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% include "includes/paginator.html" %}
+{% endblock %}

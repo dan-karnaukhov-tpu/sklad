@@ -1,0 +1,28 @@
+<header>
+  <nav class="navbar navbar-light" style="background-color: lightskyblue">
+    <div class="container">
+      <a class="navbar-brand" href="/">Склад</a>
+
+      {% with request.resolver_match.view_name as view_name %}
+        <ul class="nav nav-pills">
+          <li class="nav-item">
+            <a
+              class="nav-link {% if view_name == 'products:category_list' %} text-white {% endif %}"
+              href="{% url 'products:category_list' %}"
+            >
+              Категории
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link {% if view_name == 'products:product_list' %} text-white {% endif %}"
+              href="{% url 'products:product_list' %}"
+            >
+              Товары
+            </a>
+          </li>
+        </ul>
+      {% endwith %}
+    </div>
+  </nav>
+</header>

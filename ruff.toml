@@ -17,7 +17,7 @@ select = [
     "UP",   # pyupgrade
     "W",    # pycodestyle warnings
 ]
-ignore=["RUF001"]
+ignore=["RUF001", "TID252"]
 fixable = ["I"]
 
 [format]
