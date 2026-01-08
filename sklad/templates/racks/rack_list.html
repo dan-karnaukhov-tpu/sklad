@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block title %}
+  Стеллажи
+{% endblock %} 
+
+{% block content %}
+  <div class="row">
+    <div class="col-12">
+      <h1 class="mb-4">Стеллажи</h1>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <form method="get">
+        <div class="row">
+          <div class="col-9">
+            <input
+              type="text"
+              name="search"
+              class="form-control col-md-10"
+              placeholder="Введите код зоны или код стеллажа..."
+              value="{{ search_param }}"
+            />
+          </div>
+
+          <div class="col-3 d-flex gap-2">
+            <button type="submit" class="btn btn-primary w-100">
+              Найти
+            </button>
+
+            <a href="{% url 'racks:rack_list' %}" class="btn btn-outline-secondary w-100">
+              Сбросить
+            </a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="mb-0">Найдено стеллажей: {{ paginator.count }}</h5>
+        </div>
+
+        <div class="card-body">
+          <table class="table">
+            <thead>
+              <tr>
+                <th class="col-1">Стеллаж</th>
+                <th class="col-2">Вместимость</th>
+                <th class="col-2">Использовано</th>
+                <th class="col-2">Доступно</th>
+                <th class="col-1">Всего ячеек</th>
+                <th class="col-1">Свободных ячеек</th>
+                <th class="col-1">Кол-во товаров</th>
+                <th class="col-1">Заполнение (по&nbsp;объёму)</th>
+                <th class="col-1"></th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for rack in page_obj %}
+                <tr>
+                  <td class="col-1">{{ rack.address }}</td>
+                  <td class="col-2">
+                    <small class="text-muted">
+                      {{ rack.total_cells_volume }} см<sup>3</sup><br />
+                      {{ rack.total_cells_max_weight }} кг
+                    </small>
+                  </td>
+                  <td class="col-2">
+                    <small class="text-muted">
+                      0 см<sup>3</sup><br />
+                      0 кг
+                    </small>
+                  </td>
+                  <td class="col-2">
+                    <small class="text-muted">
+                      {{ rack.total_cells_volume }} см<sup>3</sup><br />
+                      {{ rack.total_cells_max_weight }} кг
+                    </small>
+                  </td>
+                  <td class="col-1">{{ rack.cell_count }}</td>
+                  <td class="col-1">{{ rack.cell_count }}</td>
+                  <td class="col-1">0</td>
+                  <td class="col-1">0</td>
+                  <td class="col-1">
+                    <a 
+                      class="btn btn-sm btn-outline-primary"
+                      href="{% url 'racks:rack_detail' rack.id %}"
+                    >
+                      Просмотр
+                    </a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% include "includes/paginator.html" %}
+{% endblock %}

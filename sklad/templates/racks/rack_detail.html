@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %} 
+ Стеллаж {{ rack.address }}
+{% endblock %} 
+
+{% block content %}
+  <div class="col d-flex flex-column align-items-center">
+    <h3 class="mb-3" style="width: 50rem;">
+      Стеллаж {{ rack.address }}
+    </h1>
+
+    <div class="card mb-4" style="width: 50rem;">
+      <div class="card-body">
+        <div class="d-flex gap-5">
+          <ul class="list-unstyled mb-0">
+            <li>
+              <strong>Зона:</strong> <span class="text-primary">{{ rack.zone.code }}</span>
+            </li>
+            <li>
+              <strong>Номер:</strong> <span class="text-primary">{{ rack.code }}</span>
+            </li>
+            <li>
+              <strong>Вместимость:</strong> {{ rack.total_cells_volume }} см<sup>3</sup>
+            </li>
+            <li>
+              <strong>Макс. нагрузка:</strong> {{ rack.total_cells_max_weight }} кг
+            </li>
+          </ul>
+
+          <ul class="list-unstyled mb-0">
+            <li>
+              <strong>Длина:</strong> {{ rack.length }} м
+            </li>
+            <li>
+              <strong>Ширина:</strong> {{ rack.width }} м
+            </li>
+            <li>
+              <strong>Высота:</strong> {{ rack.height }} м
+            </li>
+            <li>
+              <strong>Вес:</strong> {{ rack.weight }} кг
+            </li>
+          </ul>
+
+          <div>
+            <strong>Описание зоны {{ rack.zone.code }}:</strong>
+            <div>
+              {% if rack.zone.description %}
+                {{ rack.zone.description }}
+              {% else %}
+                <span class="text-secondary">
+                  Описание отсутствует
+                </span>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h5>Информация о ячейках:</h5>
+      <div class="card" style="width: 50rem;">
+        <div class="card-body">
+          <div class="d-flex gap-5">
+            <ul class="list-unstyled mb-0">
+              <li>
+                <strong>Ярусов:</strong> {{ rack.rows }}
+              </li>
+              <li>
+                <strong>Ячеек в ярусе:</strong> {{ rack.cells_per_row }}
+              </li>
+              <li>
+                <strong>Всего ячеек:</strong> {{ rack.cell_count }}
+              </li>
+            </ul>
+
+            <ul class="list-unstyled mb-0">
+              <li>
+                <strong>Длина ячейки:</strong> {{ rack.cell_length }} см
+              </li>
+              <li>
+                <strong>Ширина ячейки:</strong> {{ rack.cell_width }} см
+              </li>
+              <li>
+                <strong>Высота ячейки:</strong> {{ rack.cell_height }} см
+              </li>
+            </ul>
+
+            <ul class="list-unstyled mb-0">
+              <li>
+                <strong>Объём ячейки:</strong> {{ rack.cell_volume }} см<sup>3</sup>
+              </li>
+              <li>
+                <strong>Макс. нагрузка на ячейку:</strong> {{ rack.cell_max_weight }} кг
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

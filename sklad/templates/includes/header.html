@@ -21,6 +21,14 @@
               Товары
             </a>
           </li>
+          <li class="nav-item">
+            <a
+              class="nav-link {% if view_name == 'racks:rack_list' %} text-white {% endif %}"
+              href="{% url 'racks:rack_list' %}"
+            >
+              Стеллажи
+            </a>
+          </li>
         </ul>
       {% endwith %}
     </div>

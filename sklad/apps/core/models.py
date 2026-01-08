@@ -14,3 +14,13 @@ class TimeStampedModel(models.Model):
 
     class Meta:
         abstract = True
+
+
+class ActivatedModel(models.Model):
+    is_active = models.BooleanField(
+        default=True,
+        verbose_name='Активно',
+    )
+
+    class Meta:
+        abstract = True
