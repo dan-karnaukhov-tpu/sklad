@@ -69,9 +69,70 @@ class Rack(TimeStampedModel, ActivatedModel):
     def total_cells_max_weight(self):
         return self.cell_count * self.cell_max_weight
 
+    @property
+    def occupied_cells(self):
+        return list(self.product_placements.values_list('cell', flat=True))
+
+    @property
+    def occupied_cells_count(self):
+        return self.product_placements.count()
+
+    @property
+    def occupied_volume(self):
+        total = 0
+
+        for placement in self.product_placements.all():
+            total += placement.product.volume * placement.quantity
+
+        return total
+
+    @property
+    def occupied_weight(self):
+        total = 0
+
+        for placement in self.product_placements.all():
+            total += placement.product.weight * placement.quantity
+
+        return total
+
+    @property
+    def volume_fill_percentage(self):
+        if self.total_cells_volume == 0:
+            return 0
+
+        return (self.occupied_volume / self.total_cells_volume) * 100
+
+    @property
+    def free_cells(self):
+        occupied = set(self.occupied_cells)
+        free_cells_list = []
+
+        for cell_num in range(1, self.cell_count + 1):
+            cell_address = f'{self.address}-{cell_num:02d}'
+
+            if cell_address not in occupied:
+                free_cells_list.append(cell_address)
+
+        return free_cells_list
+
+    @property
+    def free_cells_count(self):
+        return self.cell_count - self.occupied_cells_count
+
+    @property
+    def free_volume(self):
+        return self.total_cells_volume - self.occupied_volume
+
+    @property
+    def free_weight(self):
+        return self.total_cells_max_weight - self.occupied_weight
+
     class Meta:
         verbose_name = 'стеллаж'
         verbose_name_plural = 'Стеллажи'
+
+    def is_cell_free(self, cell_address):
+        return not self.product_placements.filter(cell=cell_address).exists()
 
     def __str__(self):
         return self.address

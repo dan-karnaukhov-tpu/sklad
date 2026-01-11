@@ -1,4 +1,5 @@
-from django.db.models import Count, Q
+from django.db.models import Count, Q, Sum
+from django.db.models.functions import Coalesce
 from django.views.generic import DetailView, ListView
 
 from .models import Category, Product
@@ -37,6 +38,7 @@ class ProductListView(ListView):
     def get_queryset(self):
         queryset = (
             Product.objects.select_related('category')
+            .annotate(total_quantity=Coalesce(Sum('placements__quantity'), 0))
             .only(
                 'name',
                 'sku',
@@ -52,7 +54,9 @@ class ProductListView(ListView):
         search_param = self.request.GET.get('search', '').strip()
 
         if search_param:
-            queryset = queryset.filter(Q(name__icontains=search_param) | Q(sku__icontains=search_param))
+            queryset = queryset.filter(
+                Q(name__icontains=search_param) | Q(sku__icontains=search_param)
+            )
 
         category_param = self.request.GET.get('category', '').strip()
 
@@ -84,14 +88,18 @@ class ProductDetailView(DetailView):
     template_name = 'products/product_detail.html'
 
     def get_queryset(self):
-        return Product.objects.select_related('category').only(
-            'name',
-            'sku',
-            'description',
-            'image',
-            'length',
-            'width',
-            'height',
-            'weight',
-            'category__name',
+        return (
+            Product.objects.select_related('category')
+            .annotate(total_quantity=Coalesce(Sum('placements__quantity'), 0))
+            .only(
+                'name',
+                'sku',
+                'description',
+                'image',
+                'length',
+                'width',
+                'height',
+                'weight',
+                'category__name',
+            )
         )

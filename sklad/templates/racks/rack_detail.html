@@ -61,7 +61,7 @@
       </div>
     </div>
 
-    <div>
+    <div class="mb-4">
       <h5>Информация о ячейках:</h5>
       <div class="card" style="width: 50rem;">
         <div class="card-body">
@@ -99,6 +99,57 @@
               </li>
             </ul>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h5>Товары:</h5>
+      <div class="card" style="width: 50rem;">
+        <div class="card-body">
+          {% if rack.product_placements.exists %}
+            <table class="table">
+              <thead>
+                <tr>
+                  <th class="col-2">Ячейка</th>
+                  <th class="col-4">Товар</th>
+                  <th class="col-2">Партия</th>
+                  <th class="col-2">Кол-во</th>
+                  <th class="col-2">Дата</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for placement in rack.product_placements.all %}
+                  <tr>
+                    <td class="col-2">{{ placement.cell }}</td>
+                    <td class="col-4">
+                      <a 
+                        class="link-primary" 
+                        href="{% url 'products:product_detail' placement.product.id  %}" 
+                        target="_blank"
+                      >
+                        {{ placement.product }}
+                      </a>
+                    </td>
+                    <td class="col-2">{{ placement.batch_number }}</td>
+                    <td class="col-2">{{ placement.quantity }}</td>
+                    <td class="col-2">{{ placement.created_at|date:"d.m.Y H:i" }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="3" class="text-end fw-bold">Итого:</td>
+                  <td class="fw-bold">{{ rack.total_product_quantity }}</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          {% else %}
+            <div class="text-center">
+              Стеллаж пуст
+            </div>
+          {% endif %}
         </div>
       </div>
     </div>

@@ -54,9 +54,8 @@
                 <th class="col-2">Вместимость</th>
                 <th class="col-2">Использовано</th>
                 <th class="col-2">Доступно</th>
-                <th class="col-1">Всего ячеек</th>
-                <th class="col-1">Свободных ячеек</th>
-                <th class="col-1">Кол-во товаров</th>
+                <th class="col-1">Кол-во артикулов</th>
+                <th class="col-2">Кол-во единиц товара</th>
                 <th class="col-1">Заполнение (по&nbsp;объёму)</th>
                 <th class="col-1"></th>
               </tr>
@@ -74,20 +73,19 @@
                   </td>
                   <td class="col-2">
                     <small class="text-muted">
-                      0 см<sup>3</sup><br />
-                      0 кг
+                      {{ rack.occupied_volume|floatformat:1 }} см<sup>3</sup><br />
+                      {{ rack.occupied_weight|floatformat:1 }} кг
                     </small>
                   </td>
                   <td class="col-2">
                     <small class="text-muted">
-                      {{ rack.total_cells_volume }} см<sup>3</sup><br />
-                      {{ rack.total_cells_max_weight }} кг
+                      {{ rack.free_volume|floatformat:1 }} см<sup>3</sup><br />
+                      {{ rack.free_weight|floatformat:1 }} кг
                     </small>
                   </td>
-                  <td class="col-1">{{ rack.cell_count }}</td>
-                  <td class="col-1">{{ rack.cell_count }}</td>
-                  <td class="col-1">0</td>
-                  <td class="col-1">0</td>
+                  <td class="col-1">{{ rack.total_product_sku }}</td>
+                  <td class="col-2">{{ rack.total_product_quantity }}</td>
+                  <td class="col-1">{{ rack.volume_fill_percentage|floatformat:1 }}%</td>
                   <td class="col-1">
                     <a 
                       class="btn btn-sm btn-outline-primary"

@@ -7,7 +7,7 @@
 {% endblock %} 
 
 {% block content %}
-  <div class="col d-flex justify-content-center">
+  <div class="col d-flex flex-column align-items-center">
     <div class="card mb-4" style="width: 50rem;">
       <div class="card-body">
         <div class="d-flex gap-4">
@@ -67,5 +67,47 @@
           </div>
         </div>
       </div>
+    </div>
+
+    <div>
+      <h5>Размещение:</h5>
+      <div class="card" style="width: 50rem;">
+        <div class="card-body">
+          {% if product.placements.exists %}
+            <table class="table">
+              <thead>
+                <tr>
+                  <th class="col-3">Ячейка</th>
+                  <th class="col-3">Партия</th>
+                  <th class="col-3">Количество</th>
+                  <th class="col-3">Дата</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for placement in product.placements.all %}
+                  <tr>
+                    <td class="col-3">{{ placement.cell }}</td>
+                    <td class="col-3">{{ placement.batch_number }}</td>
+                    <td class="col-3">{{ placement.quantity }}</td>
+                    <td class="col-3">{{ placement.created_at|date:"d.m.Y H:i" }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="2" class="text-end fw-bold">Итого:</td>
+                  <td class="fw-bold">{{ product.total_quantity }}</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+          {% else %}
+            <div class="text-center">
+              Товара нет на складе
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
   </div>
 {% endblock %}

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block title %} 
+  {{ operation.operation_type }}
+{% endblock %} 
+
+{% block content %}
+  <div class="col d-flex justify-content-center">
+    <div class="card mb-4" style="width: 40rem;">
+      <div class="card-header">
+        {% if operation.type == 'arrival' %}
+          Приёмка товара
+        {% else %}
+          Выдача товара
+        {% endif %}
+        от {{ operation.created_at }}
+      </div>
+      <div class="card-body">
+        <ul class="list-unstyled mb-3">
+          <li>
+            <strong>Товар:</strong> {{ operation.product }}
+          </li>
+          <li>
+            <strong>Номер партии:</strong> {{ operation.batch_number }}
+          </li>
+          <li>
+            <strong>Количество:</strong> {{ operation.quantity }} шт.
+          </li>
+          <li>
+            <strong>Кладовщик:</strong> {{ operation.operator }}
+          </li>
+          {% if operation.notes %}
+            <li>
+              <strong>Примечание:</strong> {{ operation.notes }}
+            </li>
+          {% endif %}
+        </ul>
+
+        {% if operation.type == 'arrival' %}
+          <strong>Размещение товара:</strong>
+        {% else %}
+          <strong>Источник:</strong>
+        {% endif %}
+        <table class="table">
+          <thead>
+            <tr>
+              {% if operation.type == 'arrival' %}
+                <th class="col-6">Ячейка</th>
+                <th class="col-6">Количество</th>
+              {% else %}
+                <th class="col-4">Ячейка</th>
+                <th class="col-4">Партия</th>
+                <th class="col-4">Количество</th>
+              {% endif %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for detail in operation.details.all %}
+              <tr>
+                {% if operation.type == 'arrival' %}
+                  <td class="col-6">{{ detail.cell }}</td>
+                  <td class="col-6">{{ detail.quantity }}</td>
+                {% else %}
+                  <td class="col-4">{{ detail.cell }}</td>
+                  <td class="col-4">{{ detail.batch_number }}</td>
+                  <td class="col-4">{{ detail.quantity }}</td>
+                {% endif %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endblock %}

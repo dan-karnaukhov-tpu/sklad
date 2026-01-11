@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% load django_bootstrap5 %}
+
+{% block title %}
+  {% if 'arrival' in request.path %}
+    Приёмка товара
+  {% elif 'shipment' in request.path%}
+    Выдача товара
+  {% else %}
+    Проверка размещения
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+  <div class="col d-flex flex-column align-items-center">
+    {% if messages %}
+      {% for message in messages %}
+        {% if message.tags == 'success' %}
+          <div class="alert alert-success" style="width: 40rem;">
+            {{ message }}
+          </div>
+        {% else %}
+          <div class="alert alert-danger" style="width: 40rem;">
+            {{ message }}
+          </div>
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+
+    <div class="card" style="width: 40rem;">
+      <div class="card-header">
+        {% if 'arrival' in request.path %}
+          Приёмка товара
+        {% elif 'shipment' in request.path%}
+          Выдача товара
+        {% else %}
+          Проверка размещения
+        {% endif %}
+      </div>
+      <div class="card-body">
+        <form method="post" enctype="multipart/form-data">
+          {% csrf_token %}
+          {% bootstrap_form form %}
+            {% if 'arrival' in request.path %}
+              {% bootstrap_button button_type="submit" content="Принять товар" %}
+            {% elif 'shipment' in request.path%}
+              {% bootstrap_button button_type="submit" content="Выдать товар" %}
+            {% else %}
+              {% bootstrap_button button_type="submit" content="Проверить" %}
+            {% endif %}
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}

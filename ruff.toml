@@ -1,4 +1,4 @@
-line-length = 120
+line-length = 88
 indent-width = 4
 extend-exclude = ["migrations"]
 
@@ -17,7 +17,7 @@ select = [
     "UP",   # pyupgrade
     "W",    # pycodestyle warnings
 ]
-ignore=["RUF001", "TID252"]
+ignore=["RUF001", "RUF012", "TID252"]
 fixable = ["I"]
 
 [format]

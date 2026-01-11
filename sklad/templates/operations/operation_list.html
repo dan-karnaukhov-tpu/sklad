@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block title %} 
+  Журнал операций 
+{% endblock %} 
+
+{%block content %}
+  <div class="row mb-4">
+    <div class="d-flex justify-content-between align-items-center">
+      <h1>Журнал операций</h1>
+
+      <div class="d-flex gap-2">
+        <a
+          class="btn btn-primary"
+          href="{% url 'operations:placement_check' %}"
+        >
+          Проверка размещения
+        </a>
+
+        <a
+          class="btn btn-primary"
+          href="{% url 'operations:arrival' %}"
+        >
+          Приёмка
+        </a>
+
+        <a
+          class="btn btn-primary"
+          href="{% url 'operations:shipment' %}"
+        >
+          Выдача
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <form method="get">
+        <div class="row">
+          <div class="col-4">
+            <input
+              type="text"
+              name="search"
+              class="form-control"
+              placeholder="Введите название товара или артикул..."
+              value="{{ search_param }}"
+            />
+          </div>
+
+          <div class="col-2">
+            <input
+              type="date"
+              name="date"
+              class="form-control"
+              value="{{ date_param }}"
+            />
+          </div>
+
+          <div class="col-3">
+            <select class="form-select" name="type">
+              <option
+                value=""
+                {% if not type_param %}selected{% endif %}
+              >
+                Все типы
+              </option>
+              <option
+                value="arrival"
+                {% if type_param == "arrival" %}selected{% endif %}
+              >
+                Приёмка
+              </option>
+              <option
+                value="shipment"
+                {% if type_param == "shipment" %}selected{% endif %}
+              >
+                Выдача
+              </option>
+            </select>
+          </div>
+
+          <div class="col-3 d-flex gap-2">
+            <button type="submit" class="btn btn-primary w-100">
+              Найти
+            </button>
+
+             <a href="{% url 'operations:operation_list' %}" class="btn btn-outline-secondary w-100">
+              Сбросить
+            </a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  {% if page_obj %}
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0">Найдено операций: {{ paginator.count }}</h5>
+      </div>
+
+      <div class="card-body">
+        <table class="table">
+          <thead>
+            <tr>
+              <th class="col-1">Дата</th>
+              <th class="col-1">Тип</th>
+              <th class="col-3">Товар</th>
+              <th class="col-1">Кол-во</th>
+              <th class="col-2">Партия</th>
+              <th class="col-1">Кладовщик</th>
+              <th class="col-2">Примечание</th>
+              <th class="col-1"></th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for operation in page_obj %}
+            <tr>
+              <td class="col-1">{{ operation.created_at|date:"d.m.Y H:i" }}</td>
+              <td class="col-1">
+                {% if operation.type == 'arrival' %}
+                  <span class="badge bg-success">Приёмка</span>
+                {% else %}
+                  <span class="badge bg-danger">Выдача</span>
+                {% endif %}
+              </td>
+              <td class="col-3">
+                <a 
+                  class="link-primary" 
+                  href="{% url 'products:product_detail' operation.product.id  %}" 
+                  target="_blank"
+                >
+                  {{ operation.product.name }}
+                </a>
+                <br />
+                <code>{{ operation.product.sku }}</code>
+              </td>
+              <td class="col-1">{{ operation.quantity }}</td>
+              <td class="col-2">
+                {% if operation.type == "arrival" %}
+                  {{ operation.batch_number }}
+                {% else %}
+                  {% for batch_number in operation.shipment_unique_batches %}
+                    <span>{{ batch_number }}</span><br />
+                  {% endfor %}
+                {% endif %}
+              </td>
+              <td class="col-1">{{ operation.operator }}</td>
+              <td class="col-2">
+                {% if operation.notes %}
+                  {{ operation.notes|truncatewords:7 }}
+                {% else %}
+                  -
+                {% endif %}
+              </td>
+              <td class="col-1">
+                <a
+                  class="btn btn-sm btn-outline-primary"
+                  href="{% url 'operations:operation_detail' operation.id %}"
+                >
+                  Просмотр
+                </a>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    {% else %}
+    <div class="card">
+      <div class="card-body text-center">
+        <h3>Операции не найдены</h3>
+        <p class="text-muted mb-0">
+          По вашему запросу ничего не найдено. Попробуйте изменить параметры поиска.
+        </p>
+      </div>
+    </div>
+  {% endif %} 
+  {% include "includes/paginator.html" %} 
+{% endblock %}

@@ -74,4 +74,4 @@ class Product(TimeStampedModel):
         verbose_name_plural = 'Товары'
 
     def __str__(self):
-        return f'{self.sku} {self.name}'
+        return f'{self.name} ({self.sku})'

@@ -7,6 +7,14 @@
         <ul class="nav nav-pills">
           <li class="nav-item">
             <a
+              class="nav-link {% if view_name == 'operations:operation_list' %} text-white {% endif %}"
+              href="{% url 'operations:operation_list' %}"
+            >
+              Журнал операций
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
               class="nav-link {% if view_name == 'products:category_list' %} text-white {% endif %}"
               href="{% url 'products:category_list' %}"
             >
@@ -29,6 +37,22 @@
               Стеллажи
             </a>
           </li>
+          {% comment %} <li class="nav-item">
+            <a
+              class="nav-link {% if view_name == 'operations:arrival' %} text-white {% endif %}"
+              href="{% url 'operations:arrival' %}"
+            >
+              Приёмка
+            </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link {% if view_name == 'operations:shipment' %} text-white {% endif %}"
+              href="{% url 'operations:shipment' %}"
+            >
+              Выдача
+            </a>
+          </li> {% endcomment %}
         </ul>
       {% endwith %}
     </div>
