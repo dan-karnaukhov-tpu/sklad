@@ -138,3 +138,5 @@ EMAIL_FILE_PATH = BASE_DIR / 'sent_emails'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+CSRF_FAILURE_VIEW = 'apps.core.views.csrf_failure'

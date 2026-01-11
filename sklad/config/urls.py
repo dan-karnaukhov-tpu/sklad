@@ -48,3 +48,6 @@ if settings.DEBUG:
     import debug_toolbar
 
     urlpatterns += (path('__debug__/', include(debug_toolbar.urls)),)
+
+handler404 = 'apps.core.views.page_not_found'
+handler500 = 'apps.core.views.server_error'

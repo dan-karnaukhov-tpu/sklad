@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}
+  Ошибка сервера
+{% endblock %}
+
+{% block content %}
+  <h1>Ошибка сервера</h1>
+
+  <p>На сервере что-то пошло не так!</p>
+
+  {% if not user.is_authenticated %}
+    <a href="{% url 'login' %}">На страницу входа</a>
+  {% endif %}
+{% endblock %}
