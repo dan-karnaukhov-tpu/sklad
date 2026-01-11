@@ -1,3 +1,4 @@
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Count, Q, Sum
 from django.db.models.functions import Coalesce
 from django.views.generic import DetailView, ListView
@@ -5,7 +6,7 @@ from django.views.generic import DetailView, ListView
 from .models import Category, Product
 
 
-class CategoryListView(ListView):
+class CategoryListView(LoginRequiredMixin, ListView):
     paginate_by = 10
     template_name = 'products/category_list.html'
 
@@ -31,7 +32,7 @@ class CategoryListView(ListView):
         return context
 
 
-class ProductListView(ListView):
+class ProductListView(LoginRequiredMixin, ListView):
     paginate_by = 10
     template_name = 'products/product_list.html'
 
@@ -83,7 +84,7 @@ class ProductListView(ListView):
         return context
 
 
-class ProductDetailView(DetailView):
+class ProductDetailView(LoginRequiredMixin, DetailView):
     pk_url_kwarg = 'product_id'
     template_name = 'products/product_detail.html'
 

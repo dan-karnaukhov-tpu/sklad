@@ -1,6 +1,7 @@
 from datetime import datetime
 
 from django.contrib import messages
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Q
 from django.http import HttpResponseRedirect
 from django.urls import reverse, reverse_lazy
@@ -12,7 +13,7 @@ from .models import Operation, OperationDetail, ProductPlacement
 from .services import ProductPlacementService
 
 
-class OperationListView(ListView):
+class OperationListView(LoginRequiredMixin, ListView):
     paginate_by = 10
     template_name = 'operations/operation_list.html'
 
@@ -68,7 +69,7 @@ class OperationListView(ListView):
         return context
 
 
-class PlacementCheckView(FormView):
+class PlacementCheckView(LoginRequiredMixin, FormView):
     template_name = 'operations/operation_form.html'
     form_class = PlacementCheckForm
     success_url = reverse_lazy('operations:placement_check')
@@ -102,7 +103,7 @@ class OperationCreateMixin:
         return reverse('operations:operation_detail', kwargs=kwargs)
 
 
-class ArrivalCreateView(OperationCreateMixin, CreateView):
+class ArrivalCreateView(LoginRequiredMixin, OperationCreateMixin, CreateView):
     form_class = ArrivalForm
 
     def form_valid(self, form):
@@ -155,7 +156,7 @@ class ArrivalCreateView(OperationCreateMixin, CreateView):
         return HttpResponseRedirect(self.get_success_url())
 
 
-class ShipmentCreateView(OperationCreateMixin, CreateView):
+class ShipmentCreateView(LoginRequiredMixin, OperationCreateMixin, CreateView):
     form_class = ShipmentForm
 
     def form_valid(self, form):
@@ -199,7 +200,7 @@ class ShipmentCreateView(OperationCreateMixin, CreateView):
         return HttpResponseRedirect(self.get_success_url())
 
 
-class OperationDetailView(DetailView):
+class OperationDetailView(LoginRequiredMixin, DetailView):
     model = Operation
     pk_url_kwarg = 'operation_id'
     template_name = 'operations/operation_detail.html'

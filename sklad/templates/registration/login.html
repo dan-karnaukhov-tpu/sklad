@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% load django_bootstrap5 %}
+
+{% block title %}
+  Вход
+{% endblock %} 
+
+{% block content %}
+  <div class="col d-flex justify-content-center">
+    <div class="card" style="width: 40rem;">
+      <div class="card-header">
+        Войти в систему
+      </div>
+  
+      <div class="card-body">
+        <form method="post" action="{% url 'login' %}">
+          {% csrf_token %}
+
+          {% bootstrap_form form %}
+
+          <input type="hidden" name="next" value="{{ next }}">
+
+          {% bootstrap_button button_type="submit" content="Войти" %}
+        </form>
+
+        <div class="mt-3">
+          <a href="{% url 'password_reset' %}">Забыли пароль?</a>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

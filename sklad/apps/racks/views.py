@@ -1,3 +1,4 @@
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db.models import Count, Q, Sum
 from django.db.models.functions import Coalesce
 from django.views.generic import DetailView, ListView
@@ -5,7 +6,7 @@ from django.views.generic import DetailView, ListView
 from .models import Rack
 
 
-class RackListView(ListView):
+class RackListView(LoginRequiredMixin, ListView):
     paginate_by = 10
     template_name = 'racks/rack_list.html'
 
@@ -53,7 +54,7 @@ class RackListView(ListView):
         return context
 
 
-class RackDetailView(DetailView):
+class RackDetailView(LoginRequiredMixin, DetailView):
     pk_url_kwarg = 'rack_id'
     template_name = 'racks/rack_detail.html'
 
