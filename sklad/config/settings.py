@@ -32,6 +32,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django_bootstrap5',
+    'django_cleanup.apps.CleanupConfig',
     'debug_toolbar',
     'apps.core.apps.CoreConfig',
     'apps.users.apps.UsersConfig',
