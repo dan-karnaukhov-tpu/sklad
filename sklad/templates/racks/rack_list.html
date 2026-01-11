@@ -39,69 +39,69 @@
     </div>
   </div>
 
-  <div class="row">
-    <div class="col-12">
-      <div class="card">
-        <div class="card-header">
-          <h5 class="mb-0">Найдено стеллажей: {{ paginator.count }}</h5>
-        </div>
+  {% if page_obj %}
+    <div class="card">
+      <div class="card-header">
+        <h5 class="mb-0">Найдено стеллажей: {{ paginator.count }}</h5>
+      </div>
 
-        <div class="card-body">
-          <table class="table">
-            <thead>
+      <div class="card-body">
+        <table class="table">
+          <thead>
+            <tr>
+              <th class="col-1">Стеллаж</th>
+              <th class="col-2">Вместимость</th>
+              <th class="col-2">Использовано</th>
+              <th class="col-2">Доступно</th>
+              <th class="col-1">Кол-во артикулов</th>
+              <th class="col-2">Кол-во единиц товара</th>
+              <th class="col-1">Заполнение (по&nbsp;объёму)</th>
+              <th class="col-1"></th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for rack in page_obj %}
               <tr>
-                <th class="col-1">Стеллаж</th>
-                <th class="col-2">Вместимость</th>
-                <th class="col-2">Использовано</th>
-                <th class="col-2">Доступно</th>
-                <th class="col-1">Кол-во артикулов</th>
-                <th class="col-2">Кол-во единиц товара</th>
-                <th class="col-1">Заполнение (по&nbsp;объёму)</th>
-                <th class="col-1"></th>
+                <td class="col-1">{{ rack.address }}</td>
+                <td class="col-2">
+                  <small class="text-muted">
+                    {{ rack.total_cells_volume }} см<sup>3</sup><br />
+                    {{ rack.total_cells_max_weight }} кг
+                  </small>
+                </td>
+                <td class="col-2">
+                  <small class="text-muted">
+                    {{ rack.occupied_volume|floatformat:1 }} см<sup>3</sup><br />
+                    {{ rack.occupied_weight|floatformat:1 }} кг
+                  </small>
+                </td>
+                <td class="col-2">
+                  <small class="text-muted">
+                    {{ rack.free_volume|floatformat:1 }} см<sup>3</sup><br />
+                    {{ rack.free_weight|floatformat:1 }} кг
+                  </small>
+                </td>
+                <td class="col-1">{{ rack.total_product_sku }}</td>
+                <td class="col-2">{{ rack.total_product_quantity }}</td>
+                <td class="col-1">{{ rack.volume_fill_percentage|floatformat:1 }}%</td>
+                <td class="col-1">
+                  <a 
+                    class="btn btn-sm btn-outline-primary"
+                    href="{% url 'racks:rack_detail' rack.id %}"
+                  >
+                    Просмотр
+                  </a>
+                </td>
               </tr>
-            </thead>
-
-            <tbody>
-              {% for rack in page_obj %}
-                <tr>
-                  <td class="col-1">{{ rack.address }}</td>
-                  <td class="col-2">
-                    <small class="text-muted">
-                      {{ rack.total_cells_volume }} см<sup>3</sup><br />
-                      {{ rack.total_cells_max_weight }} кг
-                    </small>
-                  </td>
-                  <td class="col-2">
-                    <small class="text-muted">
-                      {{ rack.occupied_volume|floatformat:1 }} см<sup>3</sup><br />
-                      {{ rack.occupied_weight|floatformat:1 }} кг
-                    </small>
-                  </td>
-                  <td class="col-2">
-                    <small class="text-muted">
-                      {{ rack.free_volume|floatformat:1 }} см<sup>3</sup><br />
-                      {{ rack.free_weight|floatformat:1 }} кг
-                    </small>
-                  </td>
-                  <td class="col-1">{{ rack.total_product_sku }}</td>
-                  <td class="col-2">{{ rack.total_product_quantity }}</td>
-                  <td class="col-1">{{ rack.volume_fill_percentage|floatformat:1 }}%</td>
-                  <td class="col-1">
-                    <a 
-                      class="btn btn-sm btn-outline-primary"
-                      href="{% url 'racks:rack_detail' rack.id %}"
-                    >
-                      Просмотр
-                    </a>
-                  </td>
-                </tr>
-              {% endfor %}
-            </tbody>
-          </table>
-        </div>
+            {% endfor %}
+          </tbody>
+        </table>
       </div>
     </div>
-  </div>
+  {% else %}
+    {% include "includes/empty_state.html" with title="Стеллажи не найдены" %}
+  {% endif %}
 
   {% include "includes/paginator.html" %}
 {% endblock %}

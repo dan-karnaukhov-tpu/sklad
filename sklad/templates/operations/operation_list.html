@@ -10,24 +10,15 @@
       <h1>Журнал операций</h1>
 
       <div class="d-flex gap-2">
-        <a
-          class="btn btn-primary"
-          href="{% url 'operations:placement_check' %}"
-        >
+        <a class="btn btn-primary" href="{% url 'operations:placement_check' %}">
           Проверка размещения
         </a>
 
-        <a
-          class="btn btn-primary"
-          href="{% url 'operations:arrival' %}"
-        >
+        <a class="btn btn-primary" href="{% url 'operations:arrival' %}">
           Приёмка
         </a>
 
-        <a
-          class="btn btn-primary"
-          href="{% url 'operations:shipment' %}"
-        >
+        <a class="btn btn-primary" href="{% url 'operations:shipment' %}">
           Выдача
         </a>
       </div>
@@ -169,15 +160,9 @@
         </table>
       </div>
     </div>
-    {% else %}
-    <div class="card">
-      <div class="card-body text-center">
-        <h3>Операции не найдены</h3>
-        <p class="text-muted mb-0">
-          По вашему запросу ничего не найдено. Попробуйте изменить параметры поиска.
-        </p>
-      </div>
-    </div>
-  {% endif %} 
+  {% else %}
+    {% include "includes/empty_state.html" with title="Операции не найдены" %}
+  {% endif %}
+
   {% include "includes/paginator.html" %} 
 {% endblock %}
