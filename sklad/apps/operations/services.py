@@ -145,17 +145,33 @@ class ProductPlacementService:
 
         return min(max_units_by_size, max_units_by_weight)
 
-    def _calculate_rack_suitability_score(self, rack: Rack) -> float:
-        volume_ratio = min(self.product.volume / rack.cell_volume, 1.0)
+    def _calculate_rack_suitability_score(
+        self,
+        rack: Rack,
+        max_units_per_cell: int,
+    ) -> float:
+        # Коэффициент заполнения ячейки одним товаром
+        volume_fill_ratio = min(self.product.volume / rack.cell_volume, 1.0)
 
-        if volume_ratio >= 0.7:
-            return 1.0
-        elif volume_ratio >= 0.3:
-            return 0.8
-        elif volume_ratio >= 0.1:
-            return 0.5
+        # Коэффициент заполнения ячейки при максимальном количестве товаров
+        max_volume_fill_ratio = min(
+            (self.product.volume * max_units_per_cell) / rack.cell_volume, 1.0
+        )
+
+        # Базовый коэффициент эффективности использования объема
+        # Учитывается как заполнение одним товаром, так и максимальное заполнение
+        volume_efficiency = (volume_fill_ratio + max_volume_fill_ratio) / 2
+
+        # Коэффициент количества товаров в ячейке
+        if max_units_per_cell == 1:
+            quantity_factor = 0.5
         else:
-            return 0.3
+            # Используем логарифм для сглаживания влияния количества
+            quantity_factor = min(0.5 + (max_units_per_cell**0.5) / 10, 1.0)
+
+        final_score = volume_efficiency * 0.5 + quantity_factor * 0.5
+
+        return max(0.1, min(1.0, final_score))
 
     def _calculate_available_space(self) -> dict:
         racks = Rack.objects.filter(is_active=True)
@@ -168,7 +184,7 @@ class ProductPlacementService:
 
             max_units_per_cell = self._calculate_max_units_per_cell(rack)
             max_units_on_rack = rack.free_cells_count * max_units_per_cell
-            score = self._calculate_rack_suitability_score(rack)
+            score = self._calculate_rack_suitability_score(rack, max_units_per_cell)
 
             available_racks_info.append(
                 {
