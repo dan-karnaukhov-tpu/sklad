@@ -99,8 +99,8 @@
               <th class="col-1">Тип</th>
               <th class="col-3">Товар</th>
               <th class="col-1">Кол-во</th>
-              <th class="col-2">Партия</th>
-              <th class="col-1">Кладовщик</th>
+              <th class="col-1">Партия</th>
+              <th class="col-2">Кладовщик</th>
               <th class="col-2">Примечание</th>
               <th class="col-1"></th>
             </tr>
@@ -129,7 +129,7 @@
                 <code>{{ operation.product.sku }}</code>
               </td>
               <td class="col-1">{{ operation.quantity }}</td>
-              <td class="col-2">
+              <td class="col-1">
                 {% if operation.type == "arrival" %}
                   {{ operation.batch_number }}
                 {% else %}
@@ -138,7 +138,10 @@
                   {% endfor %}
                 {% endif %}
               </td>
-              <td class="col-1">{{ operation.operator }}</td>
+              <td class="col-2">
+                {{ operation.operator.last_name }} 
+                {{ operation.operator.first_name }}
+              </td>
               <td class="col-2">
                 {% if operation.notes %}
                   {{ operation.notes|truncatewords:7 }}

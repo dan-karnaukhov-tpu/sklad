@@ -29,7 +29,9 @@
             <strong>Количество:</strong> {{ operation.quantity }} шт.
           </li>
           <li>
-            <strong>Кладовщик:</strong> {{ operation.operator }}
+            <strong>Кладовщик:</strong> 
+            {{ operation.operator.last_name }} 
+            {{ operation.operator.first_name }} 
           </li>
           {% if operation.notes %}
             <li>
